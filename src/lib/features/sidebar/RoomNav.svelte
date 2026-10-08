@@ -32,6 +32,7 @@
   import { isDeclining } from '#lib/rooms/invites.svelte.js';
   import { dismissedInvites } from '#lib/rooms/dismissed-invites.svelte.js';
   import { usePresenceStore } from '#lib/rooms/presence.svelte.js';
+  import { richPresenceWhenVisible, useRichPresence } from '#lib/profile/rich-presence.svelte.js';
   import { hasUnread, NO_UNREAD } from '#lib/rooms/unread.js';
   import { resolveUserStatus } from '#lib/rooms/user-status.js';
   import { whenVisible } from '#lib/ui/when-visible.js';
@@ -245,6 +246,7 @@
   let linkedThread = $derived(page.url.searchParams.get('thread'));
   const core = useCoreClient();
   const presenceStore = usePresenceStore();
+  const richPresences = useRichPresence();
 
   function dmPeerId(room: RoomListItemView): string | null {
     const own = core.session?.user_id;
@@ -612,6 +614,7 @@
     {@const peerPresence = peerId ? presenceStore.peek(peerId) : null}
     {@const peerStatus = peerId ? resolveUserStatus(peerProfiles.get(peerId), peerPresence) : null}
     {@const preview = room ? messagePreview(room) : null}
+    {@const peerActivities = peerId ? richPresences.presences(peerId) : []}
     {@const closed = sectionClosed && !(room !== undefined && (active || hasUnread(counts)))}
     {@const sidebarThreads = !collapsed && !closed ? (threadSidebar?.rows(item.roomId) ?? []) : []}
     {@const selectedThread = active && sidebarThreads.some((thread) => thread.id === linkedThread)}
@@ -661,6 +664,9 @@
             ? whenVisible(() => {
                 peerProfiles.request(peerId);
               })
+            : undefined}
+          {@attach peerId !== null && !collapsed
+            ? richPresenceWhenVisible(richPresences, peerId)
             : undefined}
           {@attach whenVisible(
             () => {
@@ -734,7 +740,7 @@
             </span>
           {/if}
           {#if !collapsed}
-            <RoomRowText {name} {room} {preview} {peerStatus} />
+            <RoomRowText {name} {room} {preview} {peerStatus} {peerActivities}/>
           {/if}
           {#if room && live > 0 && (!collapsed || voicePlacement === 'inline')}
             <RoomVoiceLive

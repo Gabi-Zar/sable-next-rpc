@@ -425,6 +425,7 @@ const SETTINGS = {
     { account: true }
   ),
   groupMembersByPresence: toggle(true, { account: true }),
+  richPresenceLargeRooms: toggle(false, { account: true }),
   filterPronounsByLanguage: toggle(true, { account: true }),
   showPronouns: toggle(true, { account: true }),
   showPronounPills: toggle(true, { account: true }),
