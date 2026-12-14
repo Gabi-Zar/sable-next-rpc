@@ -1058,6 +1058,11 @@
           "type": "boolean",
           "default": true
         },
+        "richPresenceLargeRooms": {
+          "title": "Show rich presence in large rooms",
+          "type": "boolean",
+          "default": false
+        },
         "filterPronounsByLanguage": {
           "title": "Match pronouns to interface language",
           "type": "boolean",
@@ -1940,6 +1945,11 @@
         },
         "settingsSync": {
           "title": "Sync settings across devices",
+          "type": "boolean",
+          "default": false
+        },
+        "syncThemes": {
+          "title": "Sync custom themes and tweaks",
           "type": "boolean",
           "default": false
         },
@@ -2792,6 +2802,11 @@
           "type": "boolean",
           "default": true
         },
+        "richPresenceLargeRooms": {
+          "title": "Show rich presence in large rooms",
+          "type": "boolean",
+          "default": false
+        },
         "filterPronounsByLanguage": {
           "title": "Match pronouns to interface language",
           "type": "boolean",
@@ -3674,6 +3689,11 @@
         },
         "settingsSync": {
           "title": "Sync settings across devices",
+          "type": "boolean",
+          "default": false
+        },
+        "syncThemes": {
+          "title": "Sync custom themes and tweaks",
           "type": "boolean",
           "default": false
         },

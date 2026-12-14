@@ -55,11 +55,17 @@ export const settingsDocument: SyncedDocument = {
   snapshot() {
     const prepared = prepareSettings(preferences, customThemes, isExplicitPreference);
     excludedThemeIds = prepared.excludedThemeIds;
+    const content = prepared.content;
+    // Leaving the section out keeps the account's copy: account-sync carries
+    // fields the local snapshot omits back into every upload.
+    if (!preferences.syncThemes) delete (content as Partial<typeof content>).themes;
     const excluded = new Set(prepared.excludedThemeIds);
-    const skipped = [...customThemes.themes, ...customThemes.tweaks]
-      .filter((entry) => excluded.has(entry.id))
-      .map((entry) => entry.name);
-    return { content: prepared.content, partial: skipped.length > 0, skipped };
+    const skipped = preferences.syncThemes
+      ? [...customThemes.themes, ...customThemes.tweaks]
+          .filter((entry) => excluded.has(entry.id))
+          .map((entry) => entry.name)
+      : [];
+    return { content, partial: skipped.length > 0, skipped };
   },
 
   merge: mergeSettings,
@@ -79,8 +85,10 @@ export const settingsDocument: SyncedDocument = {
     if (applied === null) return false;
 
     applyPreferences(applied.preferences, applied.keys);
-    replaceCustomThemes(applied.themes);
-    void hydrateCatalogThemes();
+    if (preferences.syncThemes) {
+      replaceCustomThemes(applied.themes);
+      void hydrateCatalogThemes();
+    }
     return true;
   },
 };

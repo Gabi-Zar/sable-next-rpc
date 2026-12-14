@@ -21,13 +21,22 @@ interface Seed {
   themes: StoredThemes;
 }
 
+const NO_THEMES: StoredThemes = {
+  themes: [],
+  tweaks: [],
+  lightThemeId: null,
+  darkThemeId: null,
+  enabledTweakIds: [],
+};
+
 function syncedSeed(accountId: string): Seed | undefined {
   const base = readJson(syncBaseKey(accountId, SETTINGS_ACCOUNT_DATA_TYPE), (value) => value, null);
   const applied = applySettings(base, DEFAULTS, customThemes, []);
   if (applied === null) return undefined;
   return {
     preferences: Object.fromEntries(applied.keys.map((key) => [key, applied.preferences[key]])),
-    themes: applied.themes,
+    // Theme sync off: switching accounts does not adopt the account's themes either.
+    themes: preferences.syncThemes ? applied.themes : NO_THEMES,
   };
 }
 

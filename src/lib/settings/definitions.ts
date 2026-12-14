@@ -607,6 +607,7 @@ const SETTINGS = {
   startMinimized: toggle(false, { device: true }),
 
   settingsSync: toggle(false, { device: true }),
+  syncThemes: toggle(false, { device: true }),
   syncDrafts: toggle(true, { device: true }),
   profileChangePropagation: choice<ProfilePropagationView>(
     ['all', 'unchanged', 'none'],

@@ -2426,6 +2426,8 @@
     "syncTitle": "Sync",
     "settingsSync": "Sync settings across devices",
     "settingsSyncHint": "Preferences, themes, emoji, GIFs, scheduled messages and sidebar layout sync through your account data. Notification permissions, telemetry consent and other device settings stay local.",
+    "syncThemes": "Sync custom themes and tweaks",
+    "syncThemesHint": "Carry custom themes, tweaks and your selected light and dark themes to your other devices. Other settings keep syncing when this is off.",
     "syncDrafts": "Include unsent drafts",
     "syncDraftsHint": "Carry unsent messages over to your other devices. Sync encryption below shows whether your homeserver can read them.",
     "syncEncryptionTitle": "Sync encryption",

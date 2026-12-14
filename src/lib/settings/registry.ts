@@ -3,6 +3,7 @@ import CloudArrowUpIcon from 'phosphor-svelte/lib/CloudArrowUpIcon';
 import GifIcon from 'phosphor-svelte/lib/GifIcon';
 import GridFourIcon from 'phosphor-svelte/lib/GridFourIcon';
 import LockKeyIcon from 'phosphor-svelte/lib/LockKeyIcon';
+import PaletteIcon from 'phosphor-svelte/lib/PaletteIcon';
 import PencilSimpleIcon from 'phosphor-svelte/lib/PencilSimpleIcon';
 import SmileyIcon from 'phosphor-svelte/lib/SmileyIcon';
 import UploadSimpleIcon from 'phosphor-svelte/lib/UploadSimpleIcon';
@@ -235,6 +236,15 @@ const categories: SettingsCategory[] = [
         name: 'settings.settingsSync',
         description: 'settings.settingsSyncHint',
         type: 'boolean',
+      },
+      {
+        key: 'syncThemes',
+        section: 'sync',
+        icon: PaletteIcon,
+        name: 'settings.syncThemes',
+        description: 'settings.syncThemesHint',
+        type: 'boolean',
+        gatedBy: 'settingsSync',
       },
       {
         key: 'syncDrafts',

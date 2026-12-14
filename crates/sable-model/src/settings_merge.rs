@@ -85,8 +85,9 @@ pub fn merge_settings(base: &Value, local: &Value, remote: &Value, version: u64)
     let mine_settings = section(mine, "settings")?;
     let their_settings = section(theirs, "settings")?;
     let before_themes = section(before, "themes").unwrap_or(&empty);
-    let mine_themes = section(mine, "themes")?;
-    let their_themes = section(theirs, "themes")?;
+    // A missing section is no opinion, as when theme sync is off on that device.
+    let their_themes = section(theirs, "themes").unwrap_or(before_themes);
+    let mine_themes = section(mine, "themes").unwrap_or(their_themes);
 
     let mut settings = Map::new();
     let keys = their_settings.keys().chain(
@@ -289,6 +290,22 @@ mod tests {
         let merged = merge_settings(&origin, &mine, &theirs, 1).unwrap();
 
         assert_eq!(merged["themes"]["darkThemeId"], Value::Null);
+    }
+
+    #[test]
+    fn a_document_without_a_themes_section_keeps_the_other_sides_themes() {
+        let origin = document(&json!({ "tweaks": [tweak("shared", "a{}")] }), &json!({}));
+        let without_themes = json!({ "v": 1, "schema": 4, "settings": {} });
+        let theirs = document(
+            &json!({ "tweaks": [tweak("shared", "a{}"), tweak("theirs", "c{}")] }),
+            &json!({}),
+        );
+
+        let merged_mine = merge_settings(&origin, &without_themes, &theirs, 1).unwrap();
+        assert_eq!(ids(&merged_mine, "tweaks"), ["shared", "theirs"]);
+
+        let merged_theirs = merge_settings(&origin, &origin, &without_themes, 1).unwrap();
+        assert_eq!(ids(&merged_theirs, "tweaks"), ["shared"]);
     }
 
     #[test]

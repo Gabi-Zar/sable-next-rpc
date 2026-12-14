@@ -52,6 +52,7 @@ accepts the same settings except those marked deployment only.
 - `messageActionReactions` (Show recent reactions in the hover toolbar): `true` or `false`. Default `true`.
 - `hideTypingIndicators` (Hide typing indicators): `true` or `false`. Default `false`.
 - `groupMembersByPresence` (Group members by presence): `true` or `false`. Default `true`.
+- `richPresenceLargeRooms` (Show rich presence in large rooms): `true` or `false`. Default `false`.
 - `filterPronounsByLanguage` (Match pronouns to interface language): `true` or `false`. Default `true`.
 - `showPronouns` (Show pronouns): `true` or `false`. Default `true`.
 - `showPronounPills` (Show pronoun pills): `true` or `false`. Default `true`.
@@ -263,6 +264,7 @@ accepts the same settings except those marked deployment only.
 ## Account
 
 - `settingsSync` (Sync settings across devices): `true` or `false`. Default `false`. Deployment only.
+- `syncThemes` (Sync custom themes and tweaks): `true` or `false`. Default `false`. Deployment only.
 - `syncDrafts` (Include unsent drafts): `true` or `false`. Default `true`. Deployment only.
 - `profileChangePropagation` (Apply name and avatar changes to): One of `all`, `unchanged`, `none`. Default `unchanged`.
 

@@ -1171,6 +1171,8 @@
     "syncTitle": "Synchronisation",
     "settingsSync": "Synchroniser les paramètres entre appareils",
     "settingsSyncHint": "Enregistre vos préférences, thèmes personnalisés, émojis récents, GIF favoris et disposition de la barre latérale dans les données de compte non chiffrées que votre serveur d’accueil peut lire. Les autorisations de notifications, le consentement de télémétrie et les options de développement restent sur cet appareil.",
+    "syncThemes": "Synchroniser les thèmes personnalisés et les ajustements",
+    "syncThemesHint": "Transporte vos thèmes personnalisés, vos ajustements et les thèmes clair et foncé sélectionnés sur vos autres appareils. Les autres paramètres continuent de se synchroniser si cette option est désactivée.",
     "syncDrafts": "Inclure les brouillons non envoyés",
     "syncDraftsHint": "Transporte les messages commencés mais non envoyés sur vos autres appareils. Le texte est stocké sans chiffrement : votre serveur d’accueil peut le lire.",
     "syncStatusTitle": "État de la synchronisation",

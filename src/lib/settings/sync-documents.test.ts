@@ -26,6 +26,7 @@ import type { RecentUse } from '#src/generated/protocol';
 import { SpaceSidebar } from '#lib/spaces/sidebar-layout.svelte.js';
 
 import { customThemes, installCustomTheme, replaceCustomThemes } from './custom-themes.svelte';
+import { setPreference } from './preferences.svelte.js';
 import { draftsDocumentFor, settingsDocument, workspaceDocument } from './sync-documents';
 
 const draftsDocument = draftsDocumentFor('');
@@ -157,8 +158,13 @@ describe('the settings document', () => {
     enabledTweakIds: [],
   };
 
+  beforeEach(() => {
+    setPreference('syncThemes', true);
+  });
+
   afterEach(() => {
     replaceCustomThemes(noThemes);
+    setPreference('syncThemes', false);
   });
 
   it('keeps the installed themes when a newly added account holds none', () => {
@@ -170,6 +176,34 @@ describe('the settings document', () => {
 
     expect(customThemes.themes.map((theme) => theme.id)).toEqual(['mine']);
     expect(customThemes.darkThemeId).toBe('mine');
+  });
+
+  it('leaves themes out of the snapshot when theme sync is off', () => {
+    setPreference('syncThemes', false);
+    installCustomTheme({ id: 'mine', name: 'Mine', kind: 'dark', css: 'body {}' });
+
+    const { content, partial } = settingsDocument.snapshot();
+
+    expect(content).not.toHaveProperty('themes');
+    expect(partial).toBe(false);
+  });
+
+  it('does not adopt remote themes when theme sync is off', () => {
+    setPreference('syncThemes', false);
+    installCustomTheme({ id: 'mine', name: 'Mine', kind: 'dark', css: 'body {}' });
+    const remote = {
+      v: 1,
+      settings: {},
+      themes: {
+        ...noThemes,
+        themes: [{ id: 'theirs', name: 'Theirs', kind: 'dark', css: 'body {}' }],
+        darkThemeId: 'theirs',
+      },
+    };
+
+    expect(settingsDocument.adopt(remote, false)).toBe(true);
+
+    expect(customThemes.themes.map((theme) => theme.id)).toEqual(['mine']);
   });
 
   it('lets an account that was synced before remove themes', () => {
